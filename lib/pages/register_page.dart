@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/text_field.dart';
-import 'profile_page.dart';
-import '../routes.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
