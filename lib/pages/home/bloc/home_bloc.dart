@@ -1,13 +1,19 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
 
-import '../../../mock/applications_data.dart';
+import '../../../data/applications_repository.dart';
 import '../../../models/application_item.dart';
 
 part 'home_event.dart';
 part 'home_state.dart';
 
+@injectable
 class HomeBloc extends Bloc<HomeEvent, HomeState> {
-  HomeBloc() : super(const HomeInitial()) {
+  final ApplicationsRepository repository;
+
+  HomeBloc(this.repository)
+      : super(const HomeInitial()) {
     on<LoadApplicationsEvent>(_onLoadApplications);
   }
 
@@ -15,18 +21,16 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       LoadApplicationsEvent event,
       Emitter<HomeState> emit,
       ) async {
-    // Сначала показываем загрузку
     emit(const HomeLoading());
 
     try {
-      // Имитация загрузки данных
-      await Future.delayed(
-        const Duration(milliseconds: 500),
-      );
+      final applications =
+      await repository.fetchApplications();
 
-      // Передаем список в состояние
       emit(HomeLoaded(applications));
     } catch (e) {
+      debugPrint('Ошибка загрузки данных: $e');
+
       emit(
         const HomeError(
           'Не удалось загрузить данные',

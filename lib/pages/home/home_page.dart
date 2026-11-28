@@ -3,12 +3,8 @@ import 'package:flutter/material.dart';
 
 import '../../routes.dart';
 import '../profile_page.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../models/application_item.dart';
-import '../../routes.dart';
-import '../profile_page.dart';
 import 'bloc/home_bloc.dart';
 
 class HomePage extends StatefulWidget {

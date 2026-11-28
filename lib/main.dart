@@ -9,8 +9,13 @@ import 'routes.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'pages/home/bloc/home_bloc.dart';
 import 'models/application_item.dart';
+import 'di/di.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  setupDI();
+
   runApp(const MyApp());
 }
 
@@ -55,7 +60,7 @@ class MyApp extends StatelessWidget {
           return MaterialPageRoute(
             settings: settings,
             builder: (context) => BlocProvider(
-              create: (_) => HomeBloc()
+              create: (_) => getIt<HomeBloc>()
                 ..add(const LoadApplicationsEvent()),
 
               child: HomePage(
